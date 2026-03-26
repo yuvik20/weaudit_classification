@@ -1,0 +1,25 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted  # or 'ubuntu-latest' try
+
+    env:
+      REMOTE_USER: ncs
+      REMOTE_HOST: 192.168.0.148
+      REMOTE_PATH: /opt/wewin/WeAudit-ClassificationService/
+      PACKAGE_DIR: dist
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy files to destination server
+        run: |
+          echo "Deploying to $REMOTE_HOST..."
+          scp -i /home/wewindigitaldb01/.ssh/id_rsa_ci -r /opt/actions-runner/_work/WeAudit-ClassificationService/*  $REMOTE_USER@$REMOTE_HOST:/tmp/
+          ssh -i /home/wewindigitaldb01/.ssh/id_rsa_ci "$REMOTE_USER@$REMOTE_HOST" "mkdir -p '$REMOTE_PATH' && cp -r /tmp/WeAudit-ClassificationService/* '$REMOTE_PATH/' && cd '$REMOTE_PATH' && chmod +x deploy.sh && ./deploy.sh"

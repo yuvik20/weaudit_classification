@@ -1,0 +1,96 @@
+🔍 Raw Model Output:
+
+You are a compliance checker. 
+Analyze the following transcript and determine whether each of the classification flags is present. 
+Respond only in strict JSON format with boolean values (true/false) for each flag.
+
+Transcript:
+"""नमस्कार मुख्यमंद्री हिल्प लाइन शेवद अच्छी अत्र में आपको सवागत हैं कृपया अपना नाम बताएं जी राज बहादूर क्या समस्या हो रही है एक समस्या एक बार में दर्ज होगी लाइट के संबंध में सिकाया दर्ज नहीं होते हमारे माध्यम से कॉल बिर्जीली विभाग को ट्रांसफर की जा रही है जिल्ला बताएं अपनी बेहतर साहता है तो आपकी कॉल 1912 मद्देहं चल्म ट्रांसफर की जा रही है कृपया लाइन पर बने रहे हैं आपके निवेदन है या ट्रांसफर पश्चात आप सेवा अधिकारी को अबना मोबाई लंबर आवश्यावगत करा दें मुक्यमंत्रे एलबाई शेवद अच्छी अतरम शंपर करने के लिए धन्यवाद प्लीज ट्राइ लेटर इस रूट की सभी लाइन अभी व्यस्थ हैं कृपया कुछ समय पश्चात प्रयास करें प्लीज ट्राइ लेटर इस रूट की सभी लाइन अभी व्यस्थ हैं कृपया कुछ समय पश्चात प्रयास करें"""
+
+Flags to evaluate:
+['is_greetings_present', 'is_disclaimer_present', 'is_closing_present', 'is_script_adherence_present', 'is_permission_hold_transfer_present', 'is_agent_empathy_present', 'is_agent_clarity_present', 'is_agent_professionalism_present', 'is_personal_info_present']
+
+Return your answer strictly as JSON  with no extra text.Example:
+{
+  "is_greetings_present": true,
+  "is_disclaimer_present": false,
+  ...
+}
+     We need to analyze transcript. Determine presence of each flag.
+
+We have transcript in Hindi. Let's parse.
+
+Transcript: 
+"नमस्कार मुख्यमंद्री हिल्प लाइन शेवद अच्छी अत्र में आपको सवागत हैं कृपया अपना नाम बताएं जी राज बहादूर क्या समस्या हो रही है एक समस्या एक बार में दर्ज होगी लाइट के संबंध में सिकाया दर्ज नहीं होते हमारे माध्यम से कॉल बिर्जीली विभाग को ट्रांसफर की जा रही है जिल्ला बताएं अपनी बेहतर साहता है तो आपकी कॉल 1912 मद्देहं चल्म ट्रांसफर की जा रही है कृपया लाइन पर बने रहे हैं आपके निवेदन है या ट्रांसफर पश्चात आप सेवा अधिकारी को अबना मोबाई लंबर आवश्यावगत करा दें मुक्यमंत्रे एलबाई शेवद अच्छी अतरम शंपर करने के लिए धन्यवाद प्लीज ट्राइ लेटर इस रूट की सभी लाइन अभी व्यस्थ हैं कृपया कुछ समय पश्चात प्रयास करें प्लीज ट्राइ लेटर इस रूट की सभी लाइन अभी व्यस्थ हैं कृपया कुछ समय पश्चात प्रयास करें"
+
+We need to evaluate flags:
+
+- is_greetings_present: presence of greeting. The transcript starts with "नमस्कार" which is greeting. So true.
+
+- is_disclaimer_present: presence of disclaimer. Not obviously. There's no mention of disclaimer. So false.
+
+- is_closing_present: presence of closing. There's "धन्यवाद" maybe considered closing. But closing might be "Thank you" or "Goodbye". There's "धन्यवाद" at end? Actually "शंपर करने के लिए धन्यवाद" earlier. That is a thank you. So maybe closing present. But closing might be at end of call. There's no explicit closing. But "धन्यवाद" is present. So maybe true. But we need to decide. The flag is "is_closing_present". Usually closing includes "Thank you for calling" or "Goodbye". There's "धन्यवाद" earlier. So we can say true.
+
+- is_script_adherence_present: adherence to script. Hard to evaluate. The transcript seems to follow some script: greeting, ask name, ask issue, transfer. So yes script adherence present. So true.
+
+- is_permission_hold_transfer_present: permission hold transfer. The transcript says "कृपया लाइन पर बने रहे हैं" (please stay on line). That is permission to hold. So true.
+
+- is_agent_empathy_present: empathy. There's no explicit empathy. The agent says "आपकी कॉल 1912 मद्देहं चल्म ट्रांसफर की जा रही है" maybe not empathy. There's no "I understand" or "I am sorry". So false.
+
+- is_agent_clarity_present: clarity. The transcript is somewhat unclear but some clarity. But we can say maybe true? The agent says "कृपया अपना नाम बताएं" etc. So clarity present. So true.
+
+- is_agent_professionalism_present: professionalism. The agent uses polite language, "कृपया", "धन्यवाद". So yes. So true.
+
+- is_personal_info_present: personal info. The agent asks for name "राज बहादूर". That is personal info. So true.
+
+Let's produce JSON.
+
+But we need to be careful: The transcript is in Hindi. The flags are generic. We need to produce boolean values.
+
+Let's produce:
+
+{
+  "is_greetings_present": true,
+  "is_disclaimer_present": false,
+  "is_closing_present": true,
+  "is_script_adherence_present": true,
+  "is_permission_hold_transfer_present": true,
+  "is_agent_empathy_present": false,
+  "is_agent_clarity_present": true,
+  "is_agent_professionalism_present": true,
+  "is_personal_info_present": true
+}
+
+Let's double-check each.
+
+- Greeting: "नमस्कार" yes.
+
+- Disclaimer: no.
+
+- Closing: "धन्यवाद" yes.
+
+- Script adherence: The agent follows script: greeting, ask name, ask issue, transfer. So yes.
+
+- Permission hold transfer: "कृपया लाइन पर बने रहे हैं" yes.
+
+- Empathy: no.
+
+- Clarity: The agent's instructions are clear: "कृपया अपना नाम बताएं", "कृपया लाइन पर बने रहे हैं". So yes.
+
+- Professionalism: polite language. Yes.
+
+- Personal info: agent asks for name. Yes.
+
+Return JSON.assistantfinal{
+  "is_greetings_present": true,
+  "is_disclaimer_present": false,
+  "is_closing_present": true,
+  "is_script_adherence_present": true,
+  "is_permission_hold_transfer_present": true,
+  "is_agent_empathy_present": false,
+  "is_agent_clarity_present": true,
+  "is_agent_professionalism_present": true,
+  "is_personal_info_present": true
+}
+
+📦 Extracted JSON Block:

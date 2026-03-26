@@ -1,0 +1,26 @@
+# Ignore all __pycache__ directories
+__pycache__/
+apps/__pycache__/
+apps/db/__pycache__/
+apps/models/__pycache__/
+apps/routes/__pycache__/
+apps/services/__pycache__/
+apps/utils/__pycache__/
+
+# Ignore all files inside apps/models
+apps/models/*
+
+# Optional: keep the folder but ignore everything else
+!apps/models/.gitkeep
+
+# Ignore log files
+app.log
+classification.log
+
+# Ignore VS Code launch configuration
+.vscode/launch.json
+
+# Environment variables (contains API keys)
+.env
+.env.local
+.env.*.local

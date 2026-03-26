@@ -1,0 +1,12 @@
+psycopg2-binary>=2.9.9
+python-dotenv>=1.0.0
+flask==3.1.2
+SQLAlchemy==2.0.41
+
+# OpenAI API for classification
+openai>=1.54.0
+
+# For summarization (optional, can use OpenAI too)
+scikit-learn==1.7.0
+pandas
+joblib==1.5.1
